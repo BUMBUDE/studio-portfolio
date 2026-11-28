@@ -18,7 +18,15 @@ Everything content-related is at the top of `js/main.js`:
 Drop the 16:9 intro at `assets/intro.mp4` and work videos in `assets/work/`.
 
 ## Run locally
-Any static server works, e.g. `python -m http.server 5510`, then open http://localhost:5510.
+Needs Node.js (comes with npm). First time only:
+
+    npm install
+
+Then:
+
+- `npm run dev`: live dev server at http://localhost:5173 that reloads as you edit (also reachable from your phone on the same Wi-Fi)
+- `npm run build`: builds the finished site into `dist/`, ready to upload to any host
+- `npm run preview`: serves the built `dist/` site at http://localhost:4173 to check it before publishing
 
 ## Tech
 Plain HTML/CSS/JS · GSAP + ScrollTrigger (animation) · Three.js (3D hero) · UI sounds from Pixabay (see `assets/sfx/CREDITS.md`).
