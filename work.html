@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · {studio}</title>
+  <meta name="description" content="AI animation, AI UGC, AI video, UGC and YouTube edits in 16:9, 9:16 and 4:3.">
+  <script>/* palette: ?palette=… beats saved choice beats default */(function(){var d=document.documentElement,q=new URLSearchParams(location.search),p=q.get("palette");try{if(!p)p=localStorage.getItem("bs-palette");if(!q.has("compare")){var t=localStorage.getItem("bs-theme");if(t)d.dataset.theme=t}}catch(e){}if(!p||p==="auto")p="zodiac";if(p!=="zodiac")d.dataset.palette=p})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="panel hero sub">
+    <div class="fx" aria-hidden="true">
+      <div class="glow g1"></div><div class="floor"></div><div class="scan"></div><div class="dust"></div><div class="grain"></div>
+    </div>
+    <div class="hero-top">
+      <p class="kicker"><span data-studio-full>Bumbude Studios</span> · Portfolio</p>
+      <nav class="notch-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top-right">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a class="upwork-btn" data-upwork-link>Hire on Upwork</a>
+      </div>
+    </div>
+
+    <h1 class="wordmark" data-wordmark="The Work" aria-label="The work"></h1>
+
+    <div class="sub-body">
+      <div>
+        <h2 class="hero-title">Every <span>format</span>, every platform</h2>
+        <p class="lede" style="margin-top:14px">Landscape, vertical and classic 4:3. Tap any piece to watch it at its real size.</p>
+      </div>
+      <div class="cat-row">
+        <button class="glass" type="button" data-jump="ai-animation"><small>AI</small><b>Animation</b></button>
+        <button class="glass" type="button" data-jump="ai-ugc"><small>AI</small><b>UGC</b></button>
+        <button class="glass" type="button" data-jump="ai-video"><small>AI</small><b>Video</b></button>
+        <button class="glass" type="button" data-jump="ugc"><small>Edited</small><b>UGC</b></button>
+        <button class="glass" type="button" data-jump="youtube"><small>Long-form</small><b>YouTube</b></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel section">
+    <div class="filters" data-filters></div>
+    <div class="masonry" data-grid></div>
+  </section>
+
+  <section class="panel section contact reveal" id="contact">
+    <p class="kicker">Like what you see?</p>
+    <h2 class="h2">Your video <span>is next.</span></h2>
+    <p class="sub">Send a quick message and I’ll come back with ideas, a timeline and pricing.</p>
+    <div class="socials" data-socials></div>
+  </section>
+
+  <footer class="site-foot">
+    <span>© <span data-year></span> <span data-studio-full>Bumbude Studios</span></span>
+    <span>Created &amp; written by <b data-director>Kaen</b></span>
+  </footer>
+</div>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="player-box"></div>
+  <button class="player-close" type="button" aria-label="Close video"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fx.js"></script>
+<script type="module" src="js/three-hero.js"></script>
+</body>
+</html>
