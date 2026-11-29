@@ -92,7 +92,11 @@ export function VideoCard({ w, index = 0, style }) {
       onClick={() => openWork(w)}>
       <div className="poster" />
       {w.youtube ? <img src={ytThumb(w.youtube)} alt="" loading="lazy" />
-        : w.src ? <video ref={vid} src={asset(w.src)} muted loop playsInline preload="metadata" /> : null}
+        : w.src ? <>
+            {w.poster && <img src={asset(w.poster)} alt="" loading="lazy" />}
+            {/* silent preview plays on hover (desktop); the file only loads then */}
+            <video ref={vid} src={asset(w.src)} poster={w.poster ? asset(w.poster) : undefined} muted loop playsInline preload="none" />
+          </> : null}
       <span className="chip">{CATEGORIES[w.cat]}</span><span className="ratio">{w.ratio}</span>
       <span className="p"><Icon name="play" /></span>
       <div className="meta"><h4>{w.title}</h4><span>{w.client}</span></div>
@@ -188,7 +192,7 @@ export function SocialCards() {
       </SectionHead>
       <div className="social-cards">
         {SOCIAL_CARDS.map(c => {
-          const href = SITE[c.key];
+          const href = c.key === "whatsapp" ? (SITE.whatsapp && `https://wa.me/${SITE.whatsapp}`) : SITE[c.key];
           const cls = `scard${c.key === "upwork" ? " upwork" : ""}${href ? "" : " soon"}`;
           const body = <>
             <div className="top"><Icon name={c.key} /><span className="arrow">{href ? <Icon name="arrowUR" /> : "Soon"}</span></div>
@@ -277,7 +281,7 @@ export function FeaturedCard() {
         </div>
       </div>
       <button className="thumb" type="button" aria-label="Play featured project" onClick={() => openWork(w)}>
-        {w.youtube ? <img src={ytThumb(w.youtube)} alt="" /> : <div className="poster" style={{ "--h": w.h || 0 }} />}
+        {w.youtube ? <img src={ytThumb(w.youtube)} alt="" /> : w.poster ? <img src={asset(w.poster)} alt="" /> : <div className="poster" style={{ "--h": w.h || 0 }} />}
       </button>
       <Glare />
     </article>

@@ -25,7 +25,19 @@ To host in a sub-folder (e.g. GitHub Pages at `/studio-portfolio/`), build with 
 - `REVIEWS`, `TIMELINE`, `TOOLS`, `SERVICES`, `SOCIAL_CARDS`, `MARQUEES`
 - `PALETTES` / `CYCLE_MS`: which colour palettes cycle and how fast
 
-Video and sound files go in `public/assets/` (for example, `public/assets/intro.mp4` and `public/assets/work/`).
+Video files go in `public/assets/` (for example, `public/assets/intro.mp4` and `public/assets/work/`).
+
+### Adding a new video
+Phone/camera exports are often HEVC (H.265) and very large, and HEVC won't play in many browsers.
+Make a web copy plus a poster frame first (needs ffmpeg):
+
+    bash scripts/encode-video.sh "C:/Users/HP/Downloads/My Video.mp4" my-video
+
+That writes `public/assets/work/my-video.mp4` (H.264, 1080p, starts playing instantly) and `my-video.jpg`.
+Then add it to `WORKS` in `src/data/site.js`:
+
+    { title: "My Video", cat: "ugc", client: "UGC · narration", ratio: "9:16",
+      src: "assets/work/my-video.mp4", poster: "assets/work/my-video.jpg" },
 
 ## Structure
 ```

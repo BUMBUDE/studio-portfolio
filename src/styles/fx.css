@@ -195,7 +195,7 @@
 @keyframes tbIn { from { opacity: 0; transform: translateY(-6px); } }
 
 /* hero content starts below the floating bar */
-.hero-kicker { position: relative; z-index: 3; padding-top: 124px; }
+.hero-kicker { position: relative; z-index: 3; margin-top: 124px; }
 .hero .wordmark { margin-top: 6px; }
 
 /* ---------- bold "Created & written by Kaen" credit ---------- */
@@ -245,7 +245,7 @@
   .tb-chip { height: 42px; gap: 6px; }
   .tb-avatar { width: 34px; height: 34px; }
   .tb-caret { width: 22px; height: 22px; }
-  .hero-kicker { padding-top: 96px; text-align: center; }
+  .hero-kicker { margin-top: 96px; text-align: center; }
   .credit-badge { padding-right: 18px; }
   .credit-avatar { width: 38px; height: 38px; font-size: 16px; }
   .credit-name { font-size: 20px; }
@@ -262,3 +262,17 @@
 .empty-note { color: var(--muted); margin: 0 0 20px; }
 .filters { scroll-margin-top: 100px; }
 [id] { scroll-margin-top: 90px; }
+
+/* five social cards: one row on desktop, then 3+2 / 2+2+1 with Upwork spanning the last row */
+.social-cards { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1180px) { .social-cards { grid-template-columns: repeat(3, 1fr); } .scard.upwork { grid-column: span 2; } }
+@media (max-width: 620px) { .social-cards { grid-template-columns: 1fr 1fr; } .scard.upwork { grid-column: span 2; min-height: 120px; } }
+
+/* ---------- work grid: rows that read left → right in the exact order of WORKS ----------
+   Each card's share of the row is proportional to its aspect ratio, so every card in a
+   row ends up the same height whatever its shape (16:9, 9:16, 4:3). */
+.masonry { columns: auto; display: flex; flex-wrap: wrap; gap: 16px; --rowh: 300px; }
+.masonry .vcard { flex: var(--arn) 1 calc(var(--arn) * var(--rowh)); width: auto; margin: 0; }
+.masonry::after { content: ""; flex: 999 1 0; }   /* stops the last row stretching */
+@media (max-width: 1180px) { .masonry { --rowh: 260px; } }
+@media (max-width: 620px) { .masonry { gap: 10px; --rowh: 270px; } .masonry .vcard { margin: 0; } }

@@ -13,9 +13,9 @@ export const SITE = {
   director: "Kaen",
   email: "",                  // e.g. "hello@yourstudio.com"
   whatsapp: "",               // digits only, international format, e.g. "2348012345678"
-  instagram: "",              // full profile URL
-  tiktok: "",
-  x: "",
+  instagram: "https://www.instagram.com/kaen0_01",
+  tiktok: "https://www.tiktok.com/@kaen0_01",
+  x: "https://x.com/Kaen0_01",
   linkedin: "",
   upwork: "https://www.upwork.com/freelancers/~01193ef138ae703145",
   introVideo: "assets/intro.mp4",  // 16:9 AI intro → put the file at public/assets/intro.mp4
@@ -36,12 +36,27 @@ export const CATEGORIES = {
    Use ONE of: youtube: "VIDEO_ID"  or  src: "assets/work/file.mp4" (file in public/assets/work/)
    Items marked sample: true are placeholders — replace them. */
 export const WORKS = [
+  /* ---- real work (web copies made with scripts/encode-video.sh) ----
+     Order here = order on the site. AI videos first, London Kaen M leading. */
+  { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.jpg" },
+  { title: "Keke Trailer HD", cat: "ai-video", client: "AI trailer", ratio: "16:9", src: "assets/work/keke-trailer-hd.mp4", poster: "assets/work/keke-trailer-hd.jpg" },
+  { title: "Kaen Taxi", cat: "ai-video", client: "AI commercial film", ratio: "16:9", src: "assets/work/kaen-taxi.mp4", poster: "assets/work/kaen-taxi.jpg" },
+  { title: "Keke 15", cat: "ai-video", client: "AI short", ratio: "9:16", src: "assets/work/keke-15.mp4", poster: "assets/work/keke-15.jpg" },
+  { title: "Jazzy's B", cat: "ai-video", client: "AI commercial video", ratio: "16:9", src: "assets/work/jazzys-b.mp4", poster: "assets/work/jazzys-b.jpg" },
+  /* UGC, in Kaen's chosen order */
+  { title: "Social Daddy", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/social-daddy.mp4", poster: "assets/work/social-daddy.jpg" },
+  { title: "Body 1", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/body-1.mp4", poster: "assets/work/body-1.jpg" },
+  { title: "Tovan", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/tovan.mp4", poster: "assets/work/tovan.jpg" },
+  { title: "Test 102Q", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/test-102q.mp4", poster: "assets/work/test-102q.jpg" },
+  { title: "Donn", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/donn.mp4", poster: "assets/work/donn.jpg" },
+  { title: "Social Media Edits", cat: "ugc", client: "Short-form edits", ratio: "9:16", src: "assets/work/social-media-edits.mp4", poster: "assets/work/social-media-edits.jpg" },
+  { title: "Promo Ad Edits", cat: "ugc", client: "Promo ad edit", ratio: "9:16", src: "assets/work/promo-ad-edits.mp4", poster: "assets/work/promo-ad-edits.jpg" },
+  { title: "Aidan Test", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/aidan-test.mp4", poster: "assets/work/aidan-test.jpg" },
+  { title: "JO 12–13", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/jo-12-13.mp4", poster: "assets/work/jo-12-13.jpg" },
+
+  /* ---- placeholders for categories with no real work yet (delete as you add real ones) ---- */
   { title: "AI Animation (sample)", cat: "ai-animation", client: "Add your AI animation", ratio: "16:9", h: 0, sample: true },
   { title: "AI UGC Ad (sample)", cat: "ai-ugc", client: "Add your AI UGC ad", ratio: "9:16", h: 12, sample: true },
-  { title: "AI Spec Ad (sample)", cat: "ai-video", client: "Add your AI video", ratio: "4:3", h: 350, sample: true },
-  { title: "AI UGC Ad 2 (sample)", cat: "ai-ugc", client: "Add your AI UGC ad", ratio: "9:16", h: 20, sample: true },
-  { title: "AI Film (sample)", cat: "ai-video", client: "Add your AI video", ratio: "16:9", h: 8, sample: true },
-  { title: "UGC Edit (sample)", cat: "ugc", client: "Add your edited UGC", ratio: "9:16", h: 4, sample: true },
   { title: "YouTube Edit (sample)", cat: "youtube", client: "Add your long-form edit", ratio: "16:9", h: 16, sample: true },
 ];
 
@@ -55,6 +70,7 @@ export const SOCIAL_CARDS = [
   { key: "instagram", label: "Instagram", note: "Reels, behind the scenes" },
   { key: "tiktok", label: "TikTok", note: "AI shorts & experiments" },
   { key: "x", label: "X", note: "Process threads & drops" },
+  { key: "whatsapp", label: "WhatsApp", note: "Message me directly" },
   { key: "upwork", label: "Upwork", note: `${UPWORK.badge} · ${UPWORK.jss} Job Success` },
 ];
 
