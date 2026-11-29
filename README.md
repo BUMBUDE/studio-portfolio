@@ -32,12 +32,12 @@ Video and sound files go in `public/assets/` (for example, `public/assets/intro.
 src/
   main.jsx, App.jsx        app shell + routes (/, /work, /about, /palettes)
   data/site.js             all editable content
-  context/                 Palette (auto-cycling colours), Sound, Player (video modal)
-  components/              Hero (+ giant wordmark), ThreeScene (3D), Rail (side menu),
-                           Chrome (splash, cursor, progress), Sections (services,
-                           3D carousel, reviews, socials, contact…), Icons
+  context/                 Palette (auto-cycling colours), Player (video modal)
+  components/              TopBar (glass top bar + search), Hero (+ giant wordmark),
+                           ThreeScene (3D), Rail (side menu),
+                           Chrome (splash, progress), Sections (services,
+                           work slider, reviews, socials, contact…), Icons
   pages/                   Home, Work, About, Palettes (compare tool)
   lib/                     motion helpers (GSAP), utilities
   styles/                  style.css (palettes + layout), fx.css (3D/motion), palettes.css
-public/assets/sfx/         UI sounds (Pixabay licence, see CREDITS.md)
 ```

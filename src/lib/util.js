@@ -15,7 +15,9 @@ export const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 /* public/ files, respecting the deploy base path */
 export const asset = p => (p && !/^https?:/.test(p) ? import.meta.env.BASE_URL + p.replace(/^\//, "") : p);
 
-export const REDUCED = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* motion off when the visitor asks for less motion, or with ?still in the URL (handy for checking layouts) */
+export const REDUCED = typeof matchMedia !== "undefined" &&
+  (matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("still"));
 export const FINE = typeof matchMedia !== "undefined" && matchMedia("(pointer: fine)").matches;
 
 /* ?palette=…&compare=1 (used by the compare page) sticks while you click around */

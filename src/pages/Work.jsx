@@ -25,7 +25,12 @@ export default function Work() {
     nav({ search, hash: k === "all" ? "" : k }, { replace: true });
     if (scroll) filtersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  const list = cat === "all" ? WORKS : WORKS.filter(w => w.cat === cat);
+  /* ?q=… comes from the search box in the top bar */
+  const q = (new URLSearchParams(search).get("q") || "").trim();
+  const matches = w => !q || `${w.title} ${w.client} ${CATEGORIES[w.cat]}`.toLowerCase().includes(q.toLowerCase());
+  const list = (cat === "all" ? WORKS : WORKS.filter(w => w.cat === cat)).filter(matches);
+  const clearSearch = () => { const p = new URLSearchParams(search); p.delete("q"); nav({ search: p.toString() ? "?" + p : "", hash }, { replace: true }); };
+  useEffect(() => { if (q) setTimeout(() => filtersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200); }, [q]);
 
   return (
     <div className="page" ref={page}>
@@ -51,7 +56,14 @@ export default function Work() {
             </button>
           ))}
         </div>
-        <div className="masonry" key={cat}>
+        {q && (
+          <div className="search-note">
+            <span>{list.length} result{list.length === 1 ? "" : "s"} for “{q}”</span>
+            <button type="button" className="ghost" onClick={clearSearch}>Clear search</button>
+          </div>
+        )}
+        {q && !list.length && <p className="empty-note">Nothing matches that yet. Try another word, or clear the search to see everything.</p>}
+        <div className="masonry" key={cat + q}>
           {list.map((w, i) => <VideoCard key={w.title + i} w={w} index={i} />)}
         </div>
       </section>

@@ -1,16 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { CYCLE_MS, PALETTES } from "../data/site";
 import { ls } from "../lib/util";
-import { useSound } from "./Sound";
 
 /* Palette state: auto-cycles through every palette, or stays fixed.
    ?palette=… in the URL pins one (used by the compare page). */
 const Ctx = createContext(null);
 
 export function PaletteProvider({ children }) {
-  const { play } = useSound();
   const pinned = new URLSearchParams(location.search).get("palette");
-  const [mode, setModeState] = useState(() => (pinned ? "fixed" : ls.get("bs-palette") === "auto" || !ls.get("bs-palette") ? "auto" : "fixed"));
+  /* the colours menu is gone, so the site always auto-cycles (only ?palette=… pins one) */
+  const [mode, setModeState] = useState(() => (pinned ? "fixed" : "auto"));
   const [current, setCurrent] = useState(() => {
     const p = pinned || document.documentElement.dataset.palette || "zodiac";
     return PALETTES.some(x => x.id === p) ? p : "zodiac";
@@ -28,8 +27,7 @@ export function PaletteProvider({ children }) {
     if (first.current === current) return;   // first render (and React dev double-run): no glitch
     first.current = current;
     setTick(t => t + 1);
-    play("glitch", .18);
-  }, [current, play]);
+  }, [current]);
 
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 

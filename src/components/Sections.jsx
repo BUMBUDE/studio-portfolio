@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CATEGORIES, MARQUEES, REVIEWS, SERVICES, SITE, SOCIAL_CARDS, UPWORK, WORKS } from "../data/site";
 import { usePlayer } from "../context/Player";
-import { useSound } from "../context/Sound";
 import { REDUCED, asset, ratio, useKeepQuery, ytThumb } from "../lib/util";
 import { Glare, SplitHeading } from "../lib/motion";
 import Icon from "./Icons";
@@ -63,17 +62,15 @@ export function Marquees() {
         tweens.forEach(t => gsap.to(t, { timeScale: boost, duration: .2, overwrite: true, onComplete: () => gsap.to(t, { timeScale: 1, duration: 1 }) }));
       },
     });
-    gsap.utils.toArray(".marquee", ref.current).forEach((m, i) =>
-      gsap.fromTo(m, { rotate: i % 2 ? 4 : -4 }, { rotate: i % 2 ? -1 : 1, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true } }));
   }, { scope: ref });
   return (
-    <div ref={ref} aria-hidden="true">
+    <div ref={ref} className="marquee-wrap" aria-hidden="true">
       {MARQUEES.map((words, i) => (
         <div key={i} className={`marquee${i % 2 ? " alt" : ""}`}>
           <div className="track">
             {[0, 1, 2, 3].map(copy => (
               <span key={copy}>
-                {words.map((w, j) => <b key={j} className={w.startsWith("*") ? "outline" : undefined} style={{ fontWeight: "inherit" }}>{w.replace(/^\*/, "")}<i style={{ marginLeft: 34 }}>{i % 2 ? "●" : "✦"}</i></b>)}
+                {words.map((w, j) => <b key={j} className={w.startsWith("*") ? "outline" : undefined} style={{ fontWeight: "inherit" }}>{w.replace(/^\*/, "")}<i>{i % 2 ? "●" : "✦"}</i></b>)}
               </span>
             ))}
           </div>
@@ -103,58 +100,48 @@ export function VideoCard({ w, index = 0, style }) {
   );
 }
 
-/* ---------- 3D rotating work carousel ---------- */
-export function Carousel3D({ works = WORKS }) {
-  const host = useRef(null), ring = useRef(null);
-  const st = useRef({ rot: 0, vel: 0, R: 400, dragging: false, hovering: false, moved: 0, lastX: 0 });
-  const { play } = useSound();
+/* ---------- work slider: one tidy row, every card the same height, swipe / drag / arrows ---------- */
+export function WorkSlider({ works = WORKS }) {
+  const track = useRef(null);
+  const drag = useRef({ down: false, x: 0, left: 0, moved: 0 });
+  const [edge, setEdge] = useState({ start: true, end: false });
 
-  useEffect(() => {
-    const s = st.current, cards = [...ring.current.children], n = cards.length, step = 360 / n;
-    const layout = () => {
-      const total = cards.reduce((a, c) => a + c.offsetWidth + 60, 0) * 1.15;
-      s.R = Math.max(total / (2 * Math.PI), innerWidth < 900 ? 260 : 460);
-      cards.forEach((c, i) => { const p = `rotateY(${i * step}deg) translateZ(${s.R}px)`; c.style.setProperty("--place", p); c.style.transform = p; });
-    };
-    layout(); addEventListener("resize", layout);
-    let raf;
-    const tick = () => {
-      if (!s.dragging) { s.rot += (s.hovering || REDUCED ? 0 : -0.06) + s.vel; s.vel *= .93; }
-      ring.current.style.transform = `translateZ(${-s.R}px) rotateY(${s.rot}deg)`;
-      cards.forEach((c, i) => { const a = (((i * step + s.rot) % 360) + 540) % 360 - 180; c.classList.toggle("far", Math.abs(a) > 80); });
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    const move = e => { if (!s.dragging) return; const d = e.clientX - s.lastX; s.lastX = e.clientX; s.rot += d * .22; s.vel = d * .22; s.moved += Math.abs(d); };
-    const up = () => { if (s.dragging && s.moved > 30) play("whoosh", .3); s.dragging = false; };
-    addEventListener("pointermove", move); addEventListener("pointerup", up);
-    return () => { cancelAnimationFrame(raf); removeEventListener("resize", layout); removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
-  }, [works, play]);
-
-  const spin = d => {
-    play("whoosh", .35);
-    const s = st.current, o = { v: s.rot };
-    gsap.to(o, { v: s.rot + d * (360 / works.length), duration: .9, ease: "power3.out", onUpdate: () => (s.rot = o.v) });
+  const update = () => {
+    const t = track.current; if (!t) return;
+    setEdge({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 8 });
   };
+  useEffect(() => { update(); addEventListener("resize", update); return () => removeEventListener("resize", update); }, []);
+
+  const step = d => {
+    const t = track.current, card = t.querySelector(".vcard");
+    t.scrollBy({ left: d * ((card?.offsetWidth || 300) + 16), behavior: "smooth" });
+  };
+  /* mouse drag (touch already swipes natively) */
+  const onDown = e => { if (e.pointerType !== "mouse") return; Object.assign(drag.current, { down: true, x: e.clientX, left: track.current.scrollLeft, moved: 0 }); };
+  const onMove = e => {
+    const d = drag.current; if (!d.down) return;
+    const dx = e.clientX - d.x; d.moved = Math.abs(dx);
+    if (d.moved > 4) track.current.classList.add("dragging");
+    track.current.scrollLeft = d.left - dx;
+  };
+  const onUp = () => { drag.current.down = false; track.current.classList.remove("dragging"); };
 
   return (
-    <>
-      <div className="carousel3d" ref={host}
-        onPointerEnter={() => (st.current.hovering = true)} onPointerLeave={() => (st.current.hovering = false)}
-        onPointerDown={e => Object.assign(st.current, { dragging: true, moved: 0, lastX: e.clientX, vel: 0 })}
-        onClickCapture={e => { if (st.current.moved > 6) { e.stopPropagation(); e.preventDefault(); } }}>
-        <div className="ring" ref={ring}>
-          {works.map((w, i) => <VideoCard key={w.title + i} w={w} style={{ animation: "none" }} />)}
-        </div>
+    <div className="slider">
+      <div className={`slider-track${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`} ref={track}
+        onScroll={update} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}
+        onClickCapture={e => { if (drag.current.moved > 6) { e.stopPropagation(); e.preventDefault(); drag.current.moved = 0; } }}>
+        {works.map((w, i) => <VideoCard key={w.title + i} w={w} />)}
       </div>
-      <div className="carousel-nav">
-        <button className="round" type="button" aria-label="Spin left" onClick={() => spin(1)}><Icon name="arrowL" /></button>
-        <span>Drag to spin · tap to play</span>
-        <button className="round solid" type="button" aria-label="Spin right" onClick={() => spin(-1)}><Icon name="arrowR" /></button>
+      <div className="slider-nav">
+        <button className="round" type="button" aria-label="Previous" disabled={edge.start} onClick={() => step(-1)}><Icon name="arrowL" /></button>
+        <span>Swipe or drag · tap to play</span>
+        <button className="round solid" type="button" aria-label="Next" disabled={edge.end} onClick={() => step(1)}><Icon name="arrowR" /></button>
       </div>
-    </>
+    </div>
   );
 }
+
 
 /* ---------- Upwork reviews ---------- */
 export function Reviews({ kicker = "Client feedback", title = <>Every review: <span>5 stars</span></>, note = "From real clients on Upwork. Repeat clients keep coming back." }) {

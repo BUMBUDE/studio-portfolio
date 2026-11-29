@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { NavLink } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SITE } from "../data/site";
 import { usePalette } from "../context/Palette";
-import { REDUCED, useKeepQuery } from "../lib/util";
+import { REDUCED } from "../lib/util";
 import ThreeScene from "./ThreeScene";
 
 /* Giant blocky name: fitted to the width, letters flip up in 3D, glitches on every palette change */
@@ -44,6 +43,16 @@ export function Wordmark({ text, delay = .1, label }) {
   );
 }
 
+/* Bold "Created & written by Kaen" credit shown at the top of the home hero */
+export function CreditBadge() {
+  return (
+    <span className="credit-badge">
+      <span className="credit-avatar" aria-hidden="true">{SITE.director[0]}</span>
+      <span className="credit-text"><span className="credit-label">Created &amp; written by</span><b className="credit-name">{SITE.director}</b></span>
+    </span>
+  );
+}
+
 /* Background effects layer */
 function FX({ quiet }) {
   const dust = useMemo(() => Array.from({ length: 22 }, (_, i) => ({ left: Math.random() * 100, dur: 8 + Math.random() * 12, delay: -Math.random() * 20, i })), []);
@@ -58,25 +67,12 @@ function FX({ quiet }) {
   );
 }
 
-/* Shared hero frame: notch menu, kicker, Upwork button, giant name */
+/* Shared hero frame: kicker + giant name (the glass top bar floats above it) */
 export function HeroShell({ sub = false, kicker, word, wordLabel, delay, children }) {
-  const keep = useKeepQuery();
   return (
     <header className={`panel hero${sub ? " sub" : ""}`}>
       <FX quiet={sub} />
-      <div className="hero-top">
-        <p className="kicker">{kicker}</p>
-        <nav className="notch-nav" aria-label="Main">
-          <NavLink to={"/" + keep} end>Home</NavLink>
-          <NavLink to={"/work" + keep}>Work</NavLink>
-          <NavLink to={"/about" + keep}>About</NavLink>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div className="top-right">
-          <div className="lights" aria-hidden="true"><i /><i /><i /></div>
-          <a className="upwork-btn magnetic" href={SITE.upwork} target="_blank" rel="noopener">Hire on Upwork</a>
-        </div>
-      </div>
+      <p className="kicker hero-kicker">{kicker}</p>
       <Wordmark text={word} label={wordLabel} delay={delay} />
       {children}
     </header>

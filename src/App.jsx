@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { SITE } from "./data/site";
-import { SoundProvider } from "./context/Sound";
 import { PaletteProvider } from "./context/Palette";
 import { PlayerProvider } from "./context/Player";
 import Rail from "./components/Rail";
-import { Cursor, ScrollManager, ScrollProgress, Splash } from "./components/Chrome";
+import { ScrollManager, ScrollProgress, Splash } from "./components/Chrome";
+import TopBar from "./components/TopBar";
 import Home from "./pages/Home";
 import Work from "./pages/Work";
 import About from "./pages/About";
@@ -17,17 +17,16 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => { document.title = (TITLES[pathname] ?? "") + `${SITE.studio} ${SITE.studioSuffix}`; }, [pathname]);
 
-  /* the compare page is a plain tool page: no side menu, cursor or splash */
+  /* the compare page is a plain tool page: no menus or splash */
   if (pathname === "/palettes") return <Palettes />;
 
   return (
-    <SoundProvider>
-      <PaletteProvider>
+    <PaletteProvider>
         <PlayerProvider>
           {pathname === "/" && <Splash />}
           <ScrollManager />
           <ScrollProgress />
-          <Cursor />
+          <TopBar />
           <Rail />
           <Routes>
             <Route path="/" element={<Home />} />
@@ -36,7 +35,6 @@ export default function App() {
             <Route path="*" element={<Home />} />
           </Routes>
         </PlayerProvider>
-      </PaletteProvider>
-    </SoundProvider>
+    </PaletteProvider>
   );
 }

@@ -104,7 +104,7 @@
 :root[data-theme="dark"] { --outer: #050506; --outer-ink: #f4f4f5; --outer-muted: #8d8d94; --nav-active: var(--red); color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body { margin: 0; background: var(--outer); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.55;
   -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .5s; }
 img, video, svg, iframe { display: block; max-width: 100%; }
@@ -192,7 +192,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-title { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.12; margin: 0; letter-spacing: .02em; }
 .hero-title span { color: var(--red); }
 
-.hero-video { position: relative; margin-top: -4.5vw; width: 100%; max-width: 760px; justify-self: end; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.hero-video { position: relative; margin-top: 0; width: 100%; max-width: 760px; justify-self: end; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--red) calc(.45 * 100%), transparent), 0 30px 80px -20px color-mix(in srgb, var(--red) calc(calc(var(--glow-a) * .8) * 100%), transparent), 0 50px 100px -40px #000; }
 .screen video { width: 100%; height: 100%; object-fit: cover; }

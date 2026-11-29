@@ -6,17 +6,20 @@ import { FINE, REDUCED } from "./util";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/* Page-wide motion: panels fold up in 3D, cards drop in, 3D tilt + glare, magnetic buttons */
+/* Page-wide motion. Kept calm on purpose: content fades up a little ONCE as it
+   arrives, then is left exactly where the layout puts it (no scaling, folding or
+   scroll-linked movement that could push boxes over each other). Desktop adds a
+   gentle hover tilt and magnetic buttons. */
 export function usePageMotion(scope, deps = []) {
   useGSAP(() => {
     if (REDUCED) return;
+    const settle = { ease: "power2.out", clearProps: "transform,opacity" };
     gsap.utils.toArray(".page > .panel:not(.hero)").forEach(p => {
-      gsap.from(p, { y: 120, rotateX: 16, scale: .93, opacity: 0, transformPerspective: 1600, transformOrigin: "50% 0%", duration: 1.3, ease: "expo.out",
-        scrollTrigger: { trigger: p, start: "top 92%" } });
+      gsap.from(p, { y: 32, opacity: 0, duration: .8, ...settle, scrollTrigger: { trigger: p, start: "top 94%", once: true } });
     });
     ScrollTrigger.batch(".services > *, .social-cards > *, .rev-grid > *, .tl-item, .tools span", {
-      start: "top 92%",
-      onEnter: els => gsap.from(els, { y: 70, rotateX: -20, opacity: 0, transformPerspective: 1000, stagger: .09, duration: 1, ease: "power3.out" }),
+      start: "top 95%", once: true,
+      onEnter: els => gsap.from(els, { y: 18, opacity: 0, stagger: .06, duration: .6, ...settle }),
     });
 
     if (!FINE) return;
@@ -27,13 +30,13 @@ export function usePageMotion(scope, deps = []) {
       on(el, "pointermove", e => {
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         el.style.setProperty("--gx", x * 100 + "%"); el.style.setProperty("--gy", y * 100 + "%");
-        gsap.to(el, { rotateY: (x - .5) * 16, rotateX: -(y - .5) * 16, transformPerspective: 900, duration: .5, ease: "power2.out" });
+        gsap.to(el, { rotateY: (x - .5) * 7, rotateX: -(y - .5) * 7, transformPerspective: 1200, duration: .5, ease: "power2.out" });
       });
-      on(el, "pointerleave", () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 1, ease: "elastic.out(1,.45)" }));
+      on(el, "pointerleave", () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: .6, ease: "power3.out" }));
     });
     gsap.utils.toArray(".pill, .upwork-btn, .ghost").forEach(el => {
-      on(el, "pointermove", e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4, ease: "power3.out" }); });
-      on(el, "pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: .8, ease: "elastic.out(1,.4)" }));
+      on(el, "pointermove", e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .15, y: (e.clientY - r.top - r.height / 2) * .2, duration: .4, ease: "power3.out" }); });
+      on(el, "pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: .5, ease: "power3.out" }));
     });
     return () => off.forEach(f => f());
   }, { scope, dependencies: deps, revertOnUpdate: true });
@@ -55,8 +58,8 @@ export function SplitHeading({ as: Tag = "h2", className = "h2", children, delay
   useGSAP(() => {
     if (REDUCED) return;
     gsap.from(ref.current.querySelectorAll(".w > span"), {
-      yPercent: 115, rotate: 6, duration: 1, stagger: .06, ease: "power4.out", delay,
-      scrollTrigger: onScroll ? { trigger: ref.current, start: "top 88%" } : undefined,
+      yPercent: 105, duration: .8, stagger: .05, ease: "power3.out", delay, clearProps: "transform",
+      scrollTrigger: onScroll ? { trigger: ref.current, start: "top 92%", once: true } : undefined,
     });
   }, { scope: ref });
   return <Tag ref={ref} className={`${className} split`}>{Children.toArray(children).flatMap((c, i) => splitNode(c, `s${i}`))}</Tag>;
