@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { SITE } from "../data/site";
 
 export const ls = {
   get(k, area = "localStorage") { try { return window[area].getItem(k); } catch { return null; } },
@@ -29,3 +30,7 @@ export function useKeepQuery() {
   return s ? `?${s}` : "";
 }
 export const isCompare = () => new URLSearchParams(location.search).has("compare");
+
+/* Work videos: from R2 when SITE.mediaBase is set, otherwise from public/.
+   Preview images and the intro always stay in the project. */
+export const media = p => (SITE.mediaBase && p?.startsWith("assets/work/") ? `${SITE.mediaBase}/${p.slice("assets/".length)}` : asset(p));

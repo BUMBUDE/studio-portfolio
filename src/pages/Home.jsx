@@ -54,7 +54,7 @@ export default function Home() {
           {/* 16:9 intro video */}
           <div className="hero-video">
             <div className={`screen${hasVideo ? " has-video" : ""}`} ref={screen}>
-              <video src={asset(SITE.introVideo)} muted loop autoPlay playsInline preload="metadata" onLoadedData={() => setHasVideo(true)} />
+              {__HAS_INTRO__ && <video src={asset(SITE.introVideo)} muted loop autoPlay playsInline preload="metadata" onLoadedData={() => setHasVideo(true)} />}
               <div className="screen-ph">
                 <div className="row"><span className="rec"><i />Intro</span><span>16:9</span></div>
                 <h3>Your AI intro plays here<small>DROP public/assets/intro.mp4</small></h3>

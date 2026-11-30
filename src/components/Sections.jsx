@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CATEGORIES, MARQUEES, REVIEWS, SERVICES, SITE, SOCIAL_CARDS, UPWORK, WORKS } from "../data/site";
 import { usePlayer } from "../context/Player";
-import { REDUCED, asset, ratio, useKeepQuery, ytThumb } from "../lib/util";
+import { FINE, REDUCED, asset, media, ratio, useKeepQuery, ytThumb } from "../lib/util";
 import { Glare, SplitHeading } from "../lib/motion";
 import Icon from "./Icons";
 
@@ -83,19 +83,20 @@ export function Marquees() {
 /* ---------- video card (any ratio) ---------- */
 export function VideoCard({ w, index = 0, style }) {
   const { openWork } = usePlayer();
-  const vid = useRef(null);
+  const [preview, setPreview] = useState(false);
   const r = ratio(w.ratio);
   return (
     <button className="vcard" type="button"
       style={{ "--ar": r.ar, "--arn": r.arn, "--h": w.h || 0, animationDelay: `${index * 50}ms`, ...style }}
-      onMouseEnter={() => vid.current?.play().catch(() => {})} onMouseLeave={() => vid.current?.pause()}
-      onClick={() => openWork(w)}>
+      onMouseEnter={() => FINE && !REDUCED && setPreview(true)} onMouseLeave={() => setPreview(false)}
+      onClick={() => { setPreview(false); openWork(w); }}>
       <div className="poster" />
       {w.youtube ? <img src={ytThumb(w.youtube)} alt="" loading="lazy" />
         : w.src ? <>
-            {w.poster && <img src={asset(w.poster)} alt="" loading="lazy" />}
-            {/* silent preview plays on hover (desktop); the file only loads then */}
-            <video ref={vid} src={asset(w.src)} poster={w.poster ? asset(w.poster) : undefined} muted loop playsInline preload="none" />
+            {w.poster && <img src={asset(w.poster)} alt="" loading="lazy" decoding="async" />}
+            {/* Silent preview, created only while a mouse is over the card. Don't give it a
+                poster: video posters ignore lazy loading and would all download at once. */}
+            {preview && <video src={media(w.src)} autoPlay muted loop playsInline />}
           </> : null}
       <span className="chip">{CATEGORIES[w.cat]}</span><span className="ratio">{w.ratio}</span>
       <span className="p"><Icon name="play" /></span>

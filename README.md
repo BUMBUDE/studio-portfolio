@@ -33,11 +33,11 @@ Make a web copy plus a poster frame first (needs ffmpeg):
 
     bash scripts/encode-video.sh "C:/Users/HP/Downloads/My Video.mp4" my-video
 
-That writes `public/assets/work/my-video.mp4` (H.264, 1080p, starts playing instantly) and `my-video.jpg`.
+That writes `public/assets/work/my-video.mp4` (H.264, 1080p, starts playing instantly) and `my-video.webp`.
 Then add it to `WORKS` in `src/data/site.js`:
 
     { title: "My Video", cat: "ugc", client: "UGC · narration", ratio: "9:16",
-      src: "assets/work/my-video.mp4", poster: "assets/work/my-video.jpg" },
+      src: "assets/work/my-video.mp4", poster: "assets/work/my-video.webp" },
 
 ## Structure
 ```

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { CATEGORIES, SITE } from "../data/site";
-import { asset, ratio } from "../lib/util";
+import { asset, media, ratio } from "../lib/util";
 import Icon from "../components/Icons";
 
 /* Full-screen video player. Shows each piece at its real aspect ratio. */
@@ -11,7 +11,7 @@ export function PlayerProvider({ children }) {
   const [failed, setFailed] = useState(false);
 
   const open = useCallback(v => { setFailed(false); setItem(v); }, []);
-  const openWork = useCallback(w => open({ title: w.title, sub: `${CATEGORIES[w.cat]} · ${w.client}`, src: w.src, youtube: w.youtube, ratio: w.ratio, h: w.h }), [open]);
+  const openWork = useCallback(w => open({ title: w.title, sub: `${CATEGORIES[w.cat]} · ${w.client}`, src: w.src, poster: w.poster, youtube: w.youtube, ratio: w.ratio, h: w.h }), [open]);
   const openIntro = useCallback(hasVideo => open({ title: "Intro", sub: `${SITE.studio} ${SITE.studioSuffix} · Created & written by ${SITE.director}`, src: hasVideo ? SITE.introVideo : "", ratio: "16:9" }), [open]);
   const close = useCallback(() => setItem(null), []);
 
@@ -40,7 +40,7 @@ export function PlayerProvider({ children }) {
             {item.youtube ? (
               <iframe src={`https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0`} title={item.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             ) : item.src && !failed ? (
-              <video src={asset(item.src)} controls autoPlay playsInline onError={() => setFailed(true)} />
+              <video src={media(item.src)} poster={item.poster ? asset(item.poster) : undefined} controls controlsList="nodownload" autoPlay playsInline onError={() => setFailed(true)} />
             ) : msg(failed ? `Couldn’t load ${item.src}. Check the file is in public/.` : "Video not added yet. Set its src or youtube in src/data/site.js.")}
           </div>
         )}

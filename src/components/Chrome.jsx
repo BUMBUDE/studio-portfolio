@@ -66,3 +66,18 @@ export function ScrollManager() {
   useEffect(() => { const t = setTimeout(() => ScrollTrigger.refresh(), 400); return () => clearTimeout(t); }, [pathname]);
   return null;
 }
+
+/* Keeps the browser's own Save / Download / Share menus off the projects:
+   no right-click or press-and-hold menu, and no dragging a file out.
+   Only covers videos and previews, so normal links keep their menus.
+   (The player also hides Chrome's Download button; see Player.jsx.) */
+const PROTECTED = "video, .vcard, .player-box, .screen, .feat .thumb";
+export function MediaGuard() {
+  useEffect(() => {
+    const block = e => { if (e.target instanceof Element && e.target.closest(PROTECTED)) e.preventDefault(); };
+    document.addEventListener("contextmenu", block);
+    document.addEventListener("dragstart", block);
+    return () => { document.removeEventListener("contextmenu", block); document.removeEventListener("dragstart", block); };
+  }, []);
+  return null;
+}

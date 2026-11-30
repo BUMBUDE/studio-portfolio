@@ -276,3 +276,6 @@
 .masonry::after { content: ""; flex: 999 1 0; }   /* stops the last row stretching */
 @media (max-width: 1180px) { .masonry { --rowh: 260px; } }
 @media (max-width: 620px) { .masonry { gap: 10px; --rowh: 270px; } .masonry .vcard { margin: 0; } }
+
+/* projects: no press-and-hold Save/Share menu on iPhone/iPad, no dragging files out */
+.vcard, .player-box, .screen, .feat .thumb, .vcard img, .feat .thumb img, video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }

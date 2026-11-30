@@ -4,7 +4,7 @@ import { SITE } from "./data/site";
 import { PaletteProvider } from "./context/Palette";
 import { PlayerProvider } from "./context/Player";
 import Rail from "./components/Rail";
-import { ScrollManager, ScrollProgress, Splash } from "./components/Chrome";
+import { MediaGuard, ScrollManager, ScrollProgress, Splash } from "./components/Chrome";
 import TopBar from "./components/TopBar";
 import Home from "./pages/Home";
 import Work from "./pages/Work";
@@ -24,6 +24,7 @@ export default function App() {
     <PaletteProvider>
         <PlayerProvider>
           {pathname === "/" && <Splash />}
+          <MediaGuard />
           <ScrollManager />
           <ScrollProgress />
           <TopBar />

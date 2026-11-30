@@ -1,10 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SITE } from "../data/site";
 import { usePalette } from "../context/Palette";
 import { REDUCED } from "../lib/util";
-import ThreeScene from "./ThreeScene";
 
 /* Giant blocky name: fitted to the width, letters flip up in 3D, glitches on every palette change */
 export function Wordmark({ text, delay = .1, label }) {
@@ -53,12 +52,37 @@ export function CreditBadge() {
   );
 }
 
+/* The 3D scene is the heaviest script on the site and purely decorative, so it is
+   fetched once the page has loaded and the browser is idle. If it fails to
+   download, the rest of the page carries on without it. */
+function LazyScene({ quiet }) {
+  const [Scene, setScene] = useState(null);
+  useEffect(() => {
+    let live = true, idle, timer;
+    const load = () => import("./ThreeScene").then(m => live && setScene(() => m.default)).catch(() => {});
+    const whenIdle = () => {
+      if (!live) return;
+      if ("requestIdleCallback" in window) idle = requestIdleCallback(load, { timeout: 2000 });
+      else timer = setTimeout(load, 300);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle, { once: true });
+    return () => {
+      live = false;
+      removeEventListener("load", whenIdle);
+      clearTimeout(timer);
+      if (idle) cancelIdleCallback(idle);
+    };
+  }, []);
+  return Scene ? <Scene quiet={quiet} /> : null;
+}
+
 /* Background effects layer */
 function FX({ quiet }) {
   const dust = useMemo(() => Array.from({ length: 22 }, (_, i) => ({ left: Math.random() * 100, dur: 8 + Math.random() * 12, delay: -Math.random() * 20, i })), []);
   return (
     <div className="fx" aria-hidden="true">
-      <ThreeScene quiet={quiet} />
+      <LazyScene quiet={quiet} />
       <div className="glow g1" /><div className="glow g2" />
       <div className="floor" /><div className="scan" />
       <div className="dust">{dust.map(d => <span key={d.i} style={{ left: d.left + "%", animationDuration: d.dur + "s", animationDelay: d.delay + "s" }} />)}</div>
