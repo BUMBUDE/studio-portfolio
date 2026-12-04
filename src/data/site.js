@@ -46,6 +46,7 @@ export const WORKS = [
   { title: "Kaen Taxi", cat: "ai-video", client: "AI commercial film", ratio: "16:9", src: "assets/work/kaen-taxi.mp4", poster: "assets/work/kaen-taxi.webp" },
   { title: "TH Short", cat: "ugc", client: "Talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/th-short.mp4", poster: "assets/work/th-short.webp" },
   { title: "Keke 15", cat: "ai-video", client: "AI short", ratio: "9:16", src: "assets/work/keke-15.mp4", poster: "assets/work/keke-15.webp" },
+  { title: "Podcast Short", cat: "ugc", client: "Podcast talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/podcast-short.mp4", poster: "assets/work/podcast-short.webp" },
   { title: "Jazzy's B", cat: "ai-video", client: "AI commercial video", ratio: "16:9", src: "assets/work/jazzys-b.mp4", poster: "assets/work/jazzys-b.webp" },
   { title: "Poke SaaS Video", cat: "ai-video", client: "SaaS spec ad · motion graphics", ratio: "16:9", src: "assets/work/poke-saas-video.mp4", poster: "assets/work/poke-saas-video.webp" },
   { title: "Keke Cake and Chaos", cat: "ai-animation", client: "AI animated short film", ratio: "16:9", src: "assets/work/keke-cake-and-chaos.mp4", poster: "assets/work/keke-cake-and-chaos.webp" },
