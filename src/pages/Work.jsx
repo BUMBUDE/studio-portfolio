@@ -7,7 +7,7 @@ import { HeroShell } from "../components/Hero";
 import { Contact, Footer, VideoCard } from "../components/Sections";
 
 const KEYS = ["all", ...Object.keys(CATEGORIES)];
-const JUMPS = [["ai-animation", "AI", "Animation"], ["ai-ugc", "AI", "UGC"], ["ai-video", "AI", "Video"], ["ugc", "Edited", "UGC"], ["youtube", "Long-form", "YouTube"]];
+const JUMPS = [["ai-animation", "AI", "Animation"], ["ai-ugc", "AI", "UGC"], ["ai-video", "AI", "Video"], ["saas", "SaaS", "Motion Graphics"], ["ugc", "Edited", "UGC"], ["youtube", "Long-form", "YouTube"]];
 
 export default function Work() {
   const page = useRef(null), filtersRef = useRef(null);

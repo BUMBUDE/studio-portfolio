@@ -31,6 +31,7 @@ export const CATEGORIES = {
   "ai-animation": "AI Animation",
   "ai-ugc": "AI UGC",
   "ai-video": "AI Video",
+  "saas": "SaaS Motion Graphics",
   "ugc": "UGC & Short-form",
   "youtube": "YouTube & Long-form",
 };
@@ -42,8 +43,8 @@ export const WORKS = [
   /* ---- real work (web copies made with scripts/encode-video.sh) ----
      Order here = order on the site. AI videos first, London Kaen M leading. */
   { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.webp" },
-  { title: "Ripplo SaaS Video", cat: "ai-video", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
-  { title: "Duemo SaaS Video", cat: "ai-video", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
+  { title: "Ripplo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
+  { title: "Duemo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
   { title: "Keke Trailer HD", cat: "ai-video", client: "AI trailer", ratio: "16:9", src: "assets/work/keke-trailer-hd.mp4", poster: "assets/work/keke-trailer-hd.webp" },
   { title: "Kaen Taxi", cat: "ai-video", client: "AI commercial film", ratio: "16:9", src: "assets/work/kaen-taxi.mp4", poster: "assets/work/kaen-taxi.webp" },
   { title: "Conte Short", cat: "ugc", client: "Creator tips talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/conte-short.mp4", poster: "assets/work/conte-short.webp" },
@@ -51,7 +52,7 @@ export const WORKS = [
   { title: "Keke 15", cat: "ai-video", client: "AI short", ratio: "9:16", src: "assets/work/keke-15.mp4", poster: "assets/work/keke-15.webp" },
   { title: "Podcast Short", cat: "ugc", client: "Podcast talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/podcast-short.mp4", poster: "assets/work/podcast-short.webp" },
   { title: "Jazzy's B", cat: "ai-video", client: "AI commercial video", ratio: "16:9", src: "assets/work/jazzys-b.mp4", poster: "assets/work/jazzys-b.webp" },
-  { title: "Poke SaaS Video", cat: "ai-video", client: "SaaS spec ad · motion graphics", ratio: "16:9", src: "assets/work/poke-saas-video.mp4", poster: "assets/work/poke-saas-video.webp" },
+  { title: "Poke SaaS Video", cat: "saas", client: "SaaS spec ad · motion graphics", ratio: "16:9", src: "assets/work/poke-saas-video.mp4", poster: "assets/work/poke-saas-video.webp" },
   { title: "Keke Cake and Chaos", cat: "ai-animation", client: "AI animated short film", ratio: "16:9", src: "assets/work/keke-cake-and-chaos.mp4", poster: "assets/work/keke-cake-and-chaos.webp" },
   /* UGC, in Kaen's chosen order */
   { title: "Social Daddy", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/social-daddy.mp4", poster: "assets/work/social-daddy.webp" },
