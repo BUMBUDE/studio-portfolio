@@ -44,6 +44,7 @@ export const WORKS = [
   { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.webp" },
   { title: "Keke Trailer HD", cat: "ai-video", client: "AI trailer", ratio: "16:9", src: "assets/work/keke-trailer-hd.mp4", poster: "assets/work/keke-trailer-hd.webp" },
   { title: "Kaen Taxi", cat: "ai-video", client: "AI commercial film", ratio: "16:9", src: "assets/work/kaen-taxi.mp4", poster: "assets/work/kaen-taxi.webp" },
+  { title: "Conte Short", cat: "ugc", client: "Creator tips talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/conte-short.mp4", poster: "assets/work/conte-short.webp" },
   { title: "TH Short", cat: "ugc", client: "Talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/th-short.mp4", poster: "assets/work/th-short.webp" },
   { title: "Keke 15", cat: "ai-video", client: "AI short", ratio: "9:16", src: "assets/work/keke-15.mp4", poster: "assets/work/keke-15.webp" },
   { title: "Podcast Short", cat: "ugc", client: "Podcast talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/podcast-short.mp4", poster: "assets/work/podcast-short.webp" },
