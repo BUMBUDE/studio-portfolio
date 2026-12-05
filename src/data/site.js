@@ -54,6 +54,7 @@ export const WORKS = [
   { title: "Podcast Short", cat: "ugc", client: "Podcast talking-head edit · motion graphics", ratio: "9:16", src: "assets/work/podcast-short.mp4", poster: "assets/work/podcast-short.webp" },
   { title: "Jazzy's B", cat: "ai-video", client: "AI commercial video", ratio: "16:9", src: "assets/work/jazzys-b.mp4", poster: "assets/work/jazzys-b.webp" },
   { title: "Poke SaaS Video", cat: "saas", client: "SaaS spec ad · motion graphics", ratio: "16:9", src: "assets/work/poke-saas-video.mp4", poster: "assets/work/poke-saas-video.webp" },
+  { title: "Piggyvest SaaS Video", cat: "saas", client: "SaaS spec ad · motion graphics", ratio: "16:9", src: "assets/work/piggyvest-saas.mp4", poster: "assets/work/piggyvest-saas.webp" },
   { title: "Keke Cake and Chaos", cat: "ai-animation", client: "AI animated short film", ratio: "16:9", src: "assets/work/keke-cake-and-chaos.mp4", poster: "assets/work/keke-cake-and-chaos.webp" },
   /* UGC, in Kaen's chosen order */
   { title: "Social Daddy", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/social-daddy.mp4", poster: "assets/work/social-daddy.webp" },
