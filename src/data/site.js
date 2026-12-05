@@ -43,6 +43,7 @@ export const WORKS = [
   /* ---- real work (web copies made with scripts/encode-video.sh) ----
      Order here = order on the site. AI videos first, London Kaen M leading. */
   { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.webp" },
+  { title: "Figma SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/figma-saas.mp4", poster: "assets/work/figma-saas.webp" },
   { title: "Ripplo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
   { title: "Duemo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
   { title: "Keke Trailer HD", cat: "ai-video", client: "AI trailer", ratio: "16:9", src: "assets/work/keke-trailer-hd.mp4", poster: "assets/work/keke-trailer-hd.webp" },
