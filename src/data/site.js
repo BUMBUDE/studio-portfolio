@@ -47,6 +47,7 @@ export const WORKS = [
   { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.webp" },
   { title: "Raycast SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/raycast-saas.mp4", poster: "assets/work/raycast-saas.webp" },
   { title: "Figma SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/figma-saas.mp4", poster: "assets/work/figma-saas.webp" },
+  { title: "Discord SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/discord-saas.mp4", poster: "assets/work/discord-saas.webp" },
   { title: "Duemo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
   { title: "Shazam SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/shazam-saas.mp4", poster: "assets/work/shazam-saas.webp" },
   { title: "Ripplo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
