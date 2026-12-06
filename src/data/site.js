@@ -17,10 +17,12 @@ export const SITE = {
   tiktok: "https://www.tiktok.com/@kaen0_01",
   x: "https://x.com/Kaen0_01",
   linkedin: "",
-  upwork: "https://www.upwork.com/freelancers/~01193ef138ae703145",
+  upwork: "",  // Upwork links are hidden on purpose. Paste the profile link here to show them again.
   /* Where the work videos live. "" = public/assets/work/ in this project.
      Once R2 is connected: "https://media.kaenofficial.com" (no slash at the end). */
   mediaBase: "",
+  introTeaser: "assets/intro-teaser.mp4",  // short silent loop for the home-page screen
+  introPoster: "assets/intro.webp",
   introVideo: "assets/intro.mp4",  // 16:9 AI intro → put the file at public/assets/intro.mp4
 };
 

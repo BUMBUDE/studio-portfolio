@@ -173,9 +173,9 @@ export function Reviews({ kicker = "Client feedback", title = <>Every review: <s
             <Glare />
           </article>
         ))}
-        <a className="review more" href={SITE.upwork} target="_blank" rel="noopener">
-          <h3>Read all {UPWORK.reviews} reviews on Upwork</h3>
-          <p>Full feedback history, job details and ratings, straight from the source.</p>
+        <a className="review more" href={SITE.upwork || "#contact"} {...(SITE.upwork ? { target: "_blank", rel: "noopener" } : {})}>
+          <h3>{SITE.upwork ? <>Read all {UPWORK.reviews} reviews on Upwork</> : <>Want to be the next 5-star review?</>}</h3>
+          <p>{SITE.upwork ? "Full feedback history, job details and ratings, straight from the source." : "Tell me about your project and I’ll reply with ideas, a timeline and pricing."}</p>
           <span className="round"><Icon name="arrowUR" /></span>
           <Glare />
         </a>
@@ -192,7 +192,7 @@ export function SocialCards() {
         <p>New drops, experiments and behind-the-scenes, straight from the studio.</p>
       </SectionHead>
       <div className="social-cards">
-        {SOCIAL_CARDS.map(c => {
+        {SOCIAL_CARDS.filter(c => c.key !== "upwork" || SITE.upwork).map(c => {
           const href = c.key === "whatsapp" ? (SITE.whatsapp && `https://wa.me/${SITE.whatsapp}`) : SITE[c.key];
           const cls = `scard${c.key === "upwork" ? " upwork" : ""}${href ? "" : " soon"}`;
           const body = <>
@@ -224,7 +224,7 @@ export function Contact({ kicker = "Let’s work together", title = <>Got a stor
       <SplitHeading>{title}</SplitHeading>
       <p className="sub">{sub}</p>
       <div className="socials">
-        {links.map(s => s.href ? (
+        {links.filter(s => s.key !== "upwork" || s.href).map(s => s.href ? (
           <a key={s.key} className={`social${s.primary ? " primary" : ""}`} href={s.href} {...(s.key === "mail" ? {} : { target: "_blank", rel: "noopener" })}><Icon name={s.key} /><span>{s.label}</span></a>
         ) : (
           <span key={s.key} className={`social soon${s.primary ? " primary" : ""}`} aria-disabled="true"><Icon name={s.key} /><span>{s.label}</span><span className="soon-tag">Soon</span></span>

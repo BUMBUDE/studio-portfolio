@@ -66,9 +66,9 @@ export default function TopBar() {
             <input ref={input} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search work" aria-label="Search work"
               onBlur={() => setTimeout(() => setSearchOpen(false), 150)} />
           </form>
-          <a className="tb-icon" href={SITE.upwork} target="_blank" rel="noopener" aria-label="Hire on Upwork, available for work" title="Available for work · Hire on Upwork">
+          {SITE.upwork && <a className="tb-icon" href={SITE.upwork} target="_blank" rel="noopener" aria-label="Hire on Upwork, available for work" title="Available for work · Hire on Upwork">
             <Icon name="upwork" /><i className="tb-dot" />
-          </a>
+          </a>}
           <div className="tb-chip-wrap" ref={chip}>
             <button type="button" className="tb-chip" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(m => !m)}>
               <span className="tb-avatar">{SITE.director[0]}</span>
@@ -79,7 +79,7 @@ export default function TopBar() {
               <div className="tb-menu" role="menu">
                 <Link role="menuitem" to={link("/about")}>About {SITE.director}</Link>
                 <Link role="menuitem" to={link("/work")}>See the work</Link>
-                <a role="menuitem" href={SITE.upwork} target="_blank" rel="noopener">Hire on Upwork ↗</a>
+                {SITE.upwork && <a role="menuitem" href={SITE.upwork} target="_blank" rel="noopener">Hire on Upwork ↗</a>}
                 <a role="menuitem" href="#contact" onClick={() => setMenu(false)}>Contact</a>
               </div>
             )}

@@ -12,7 +12,7 @@ export function PlayerProvider({ children }) {
 
   const open = useCallback(v => { setFailed(false); setItem(v); }, []);
   const openWork = useCallback(w => open({ title: w.title, sub: `${CATEGORIES[w.cat]} · ${w.client}`, src: w.src, poster: w.poster, youtube: w.youtube, ratio: w.ratio, h: w.h }), [open]);
-  const openIntro = useCallback(hasVideo => open({ title: "Intro", sub: `${SITE.studio} ${SITE.studioSuffix} · Created & written by ${SITE.director}`, src: hasVideo ? SITE.introVideo : "", ratio: "16:9" }), [open]);
+  const openIntro = useCallback(hasVideo => open({ title: "Intro", sub: `${SITE.studio} ${SITE.studioSuffix} · Created & written by ${SITE.director}`, src: hasVideo ? SITE.introVideo : "", poster: SITE.introPoster, ratio: "16:9" }), [open]);
   const close = useCallback(() => setItem(null), []);
 
   useEffect(() => {

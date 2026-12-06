@@ -15,7 +15,7 @@ export default function Home() {
   const page = useRef(null), screen = useRef(null);
   const keep = useKeepQuery();
   const { openIntro } = usePlayer();
-  const [hasVideo, setHasVideo] = useState(false);
+  const [hasVideo, setHasVideo] = useState(__HAS_INTRO__);
   const [delay] = useState(() => (splashShowing() ? SPLASH_MS / 1000 - .2 : .1));
   usePageMotion(page);
 
@@ -54,7 +54,7 @@ export default function Home() {
           {/* 16:9 intro video */}
           <div className="hero-video">
             <div className={`screen${hasVideo ? " has-video" : ""}`} ref={screen}>
-              {__HAS_INTRO__ && <video src={asset(SITE.introVideo)} muted loop autoPlay playsInline preload="metadata" onLoadedData={() => setHasVideo(true)} />}
+              {__HAS_INTRO__ && <video src={asset(SITE.introTeaser)} poster={asset(SITE.introPoster)} muted loop autoPlay playsInline preload="metadata" onLoadedData={() => setHasVideo(true)} />}
               <div className="screen-ph">
                 <div className="row"><span className="rec"><i />Intro</span><span>16:9</span></div>
                 <h3>Your AI intro plays here<small>DROP public/assets/intro.mp4</small></h3>
