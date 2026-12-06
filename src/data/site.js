@@ -48,6 +48,7 @@ export const WORKS = [
   { title: "Raycast SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/raycast-saas.mp4", poster: "assets/work/raycast-saas.webp" },
   { title: "Figma SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/figma-saas.mp4", poster: "assets/work/figma-saas.webp" },
   { title: "Duemo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
+  { title: "Shazam SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/shazam-saas.mp4", poster: "assets/work/shazam-saas.webp" },
   { title: "Ripplo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
   { title: "Keke Trailer HD", cat: "ai-video", client: "AI trailer", ratio: "16:9", src: "assets/work/keke-trailer-hd.mp4", poster: "assets/work/keke-trailer-hd.webp" },
   { title: "Kaen Taxi", cat: "ai-video", client: "AI commercial film", ratio: "16:9", src: "assets/work/kaen-taxi.mp4", poster: "assets/work/kaen-taxi.webp" },
