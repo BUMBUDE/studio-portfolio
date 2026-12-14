@@ -14,7 +14,7 @@ export const SITE = {
   email: "bumbudeofficial@gmail.com",
   whatsapp: "",               // digits only, international format, e.g. "2348012345678"
   instagram: "https://www.instagram.com/kaen0_01",
-  tiktok: "https://www.tiktok.com/@kaen0_01",
+  tiktok: "https://www.tiktok.com/@kaen0_02",
   x: "https://x.com/Kaen0_01",
   linkedin: "",
   upwork: "",  // Upwork links are hidden on purpose. Paste the profile link here to show them again.
