@@ -11,7 +11,7 @@ export const SITE = {
   studio: "Bumbude",          // working name, still to be decided
   studioSuffix: "Studios",
   director: "Kaen",
-  email: "",                  // e.g. "hello@yourstudio.com"
+  email: "bumbudeofficial@gmail.com",
   whatsapp: "",               // digits only, international format, e.g. "2348012345678"
   instagram: "https://www.instagram.com/kaen0_01",
   tiktok: "https://www.tiktok.com/@kaen0_01",

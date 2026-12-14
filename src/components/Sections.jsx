@@ -223,6 +223,15 @@ export function Contact({ kicker = "Let’s work together", title = <>Got a stor
       <p className="kicker">{kicker}</p>
       <SplitHeading>{title}</SplitHeading>
       <p className="sub">{sub}</p>
+      <form className="project-enquiry" method="POST" action={`https://formsubmit.co/${SITE.email}`}>
+        <input type="hidden" name="_subject" value="New project enquiry from kaenofficial.com" />
+        <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
+        <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>Your email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+        <label>Tell me about your project<textarea name="message" rows={4} maxLength={5000} required /></label>
+        <small>FormSubmit forwards your details to Kaen by email.</small>
+        <button className="social primary" type="submit">Send message <Icon name="mail" /></button>
+      </form>
       <div className="socials">
         {links.filter(s => s.key !== "upwork" || s.href).map(s => s.href ? (
           <a key={s.key} className={`social${s.primary ? " primary" : ""}`} href={s.href} {...(s.key === "mail" ? {} : { target: "_blank", rel: "noopener" })}><Icon name={s.key} /><span>{s.label}</span></a>
