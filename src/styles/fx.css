@@ -27,15 +27,6 @@
 .three-bg.on { opacity: 1; }
 .three-bg canvas { width: 100% !important; height: 100% !important; display: block; }
 
-/* ---------- glitch on the giant name ---------- */
-.wordmark.glitch { animation: glitchShake .5s steps(2) 1; }
-.wordmark.glitch::before, .wordmark.glitch::after { content: attr(data-text); position: absolute; inset: 0; text-align: center; pointer-events: none; }
-.wordmark.glitch::before { color: var(--red); transform: translate(-7px, 2px); animation: glitchA .5s steps(3) 1 both; }
-.wordmark.glitch::after { color: var(--red-2); transform: translate(7px, -2px); animation: glitchB .5s steps(3) 1 both; }
-@keyframes glitchShake { 25% { transform: translate(3px,-2px) skewX(6deg); } 50% { transform: translate(-4px,1px) skewX(-4deg); } 75% { transform: translate(2px,2px); } }
-@keyframes glitchA { 0% { clip-path: inset(5% 0 70% 0); } 50% { clip-path: inset(40% 0 30% 0); } 100% { clip-path: inset(100% 0 0 0); } }
-@keyframes glitchB { 0% { clip-path: inset(70% 0 5% 0); } 50% { clip-path: inset(20% 0 60% 0); } 100% { clip-path: inset(0 0 100% 0); } }
-
 /* ---------- hover tilt + glare on cards (desktop only, gentle) ---------- */
 [data-tilt3d] { will-change: transform; }
 [data-tilt3d] .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .3s;

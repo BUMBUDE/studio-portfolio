@@ -2,13 +2,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SITE } from "../data/site";
-import { usePalette } from "../context/Palette";
 import { REDUCED } from "../lib/util";
 
-/* Giant blocky name: fitted to the width, letters flip up in 3D, glitches on every palette change */
+/* Giant blocky name: fitted to the width, letters flip up in 3D */
 export function Wordmark({ text, delay = .1, label }) {
   const el = useRef(null), inner = useRef(null);
-  const { tick } = usePalette();
   const chars = useMemo(() => [...text], [text]);
 
   useLayoutEffect(() => {
@@ -25,13 +23,6 @@ export function Wordmark({ text, delay = .1, label }) {
     gsap.from(el.current.querySelectorAll(".ch"), { yPercent: 90, rotateX: -95, opacity: 0, transformOrigin: "50% 100% -60px", stagger: .07, duration: 1.3, ease: "expo.out", delay });
   }, { scope: el, dependencies: [text] });
 
-  useEffect(() => {
-    if (!tick || !el.current) return;
-    const w = el.current;
-    w.classList.remove("glitch"); void w.offsetWidth; w.classList.add("glitch");
-    const t = setTimeout(() => w.classList.remove("glitch"), 520);
-    return () => clearTimeout(t);
-  }, [tick]);
 
   return (
     <h1 className="wordmark" ref={el} data-text={text} aria-label={label || text}>

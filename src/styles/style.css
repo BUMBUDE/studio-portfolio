@@ -1,9 +1,7 @@
 /* =========================================================
    STUDIO SITE — shared styles
    All colour comes from the palette variables below.
-   The site cycles through the palettes on its own (js/fx.js);
-   the colour variables are registered with @property so the
-   whole page fades smoothly from one palette to the next.
+   Browsers without view transitions fade the registered colours directly.
    ========================================================= */
 @property --outer { syntax: "<color>"; inherits: true; initial-value: #e3e3e6; }
 @property --outer-ink { syntax: "<color>"; inherits: true; initial-value: #111113; }
@@ -39,7 +37,7 @@
 
   --line: color-mix(in srgb, var(--text) 13%, transparent);
   --contact-bg: radial-gradient(80% 120% at 50% 120%, var(--c-a), var(--c-b) 45%, var(--c-c) 80%);
-  --pal-speed: 2.4s;
+  --pal-speed: 550ms;
   transition: --outer var(--pal-speed), --outer-ink var(--pal-speed), --outer-muted var(--pal-speed), --nav-active var(--pal-speed),
     --panel var(--pal-speed), --panel-2 var(--pal-speed), --text var(--pal-speed), --muted var(--pal-speed),
     --red var(--pal-speed), --red-2 var(--pal-speed), --on-acc var(--pal-speed), --hi var(--pal-speed), --hi-ink var(--pal-speed),
@@ -481,3 +479,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .project-enquiry textarea { resize: vertical; }
 .project-enquiry :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .project-enquiry button { justify-content: center; cursor: pointer; }
+
+/* Only the old snapshot fades. The new page stays live underneath. */
+:root.palette-fade { transition: none; }
+:root.palette-fade::view-transition { pointer-events: none; }
+:root.palette-fade::view-transition-group(root) { animation: none; }
+:root.palette-fade::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.palette-fade::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: palette-out 420ms ease-in-out both;
+}
+@keyframes palette-out { to { opacity: 0; } }
