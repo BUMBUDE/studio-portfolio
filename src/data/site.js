@@ -73,7 +73,7 @@ export const WORKS = [
   { title: "JO 12–13", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/jo-12-13.mp4", poster: "assets/work/jo-12-13.webp" },
 
   /* ---- placeholders for categories with no real work yet (delete as you add real ones) ---- */
-  { title: "AI UGC Ad (sample)", cat: "ai-ugc", client: "Add your AI UGC ad", ratio: "9:16", h: 12, sample: true },
+  { title: "Shearbutter UGC", cat: "ai-ugc", client: "Short-form skincare ad", ratio: "9:16", src: "assets/work/shearbutter-ugc.mp4", poster: "assets/work/shearbutter-ugc.webp" },
   { title: "YouTube Edit (sample)", cat: "youtube", client: "Add your long-form edit", ratio: "16:9", h: 16, sample: true },
 ];
 
