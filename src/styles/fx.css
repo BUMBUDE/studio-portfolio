@@ -119,6 +119,9 @@
 }
 /* labels sit cleanly on very short cards */
 .vcard .meta { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.vcard[data-poster-ratio] > img { object-fit: contain; transform: none; }
+.vcard[data-poster-ratio] > video { object-fit: contain; background: #180f16; }
+.slider-track .vcard[data-poster-ratio] { height: auto; align-self: center; }
 
 /* =========================================================
    GLASS TOP BAR  (search · page pills · hire · profile chip)

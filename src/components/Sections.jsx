@@ -84,9 +84,9 @@ export function Marquees() {
 export function VideoCard({ w, index = 0, style }) {
   const { openWork } = usePlayer();
   const [preview, setPreview] = useState(false);
-  const r = ratio(w.ratio);
+  const r = ratio(w.posterRatio || w.ratio);
   return (
-    <button className="vcard" type="button"
+    <button className="vcard" type="button" data-poster-ratio={w.posterRatio}
       style={{ "--ar": r.ar, "--arn": r.arn, "--h": w.h || 0, animationDelay: `${index * 50}ms`, ...style }}
       onMouseEnter={() => FINE && !REDUCED && setPreview(true)} onMouseLeave={() => setPreview(false)}
       onClick={() => { setPreview(false); openWork(w); }}>
