@@ -4,3 +4,5 @@ node_modules/
 Thumbs.db
 dist/
 r2-upload/
+.env*
+.vercel/

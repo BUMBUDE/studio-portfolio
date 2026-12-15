@@ -209,6 +209,28 @@ export function SocialCards() {
 
 /* ---------- contact band ---------- */
 export function Contact({ kicker = "Let’s work together", title = <>Got a story? <span>Let’s film it.</span></>, sub = "Tell me about your brand, product or idea. I’ll reply with ideas for your first video." }) {
+  const [status, setStatus] = useState("idle");
+  const busy = status === "sending";
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form = event.currentTarget;
+    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+    setStatus("sending");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body, signal: controller.signal
+      });
+      if (response.status === 400) return setStatus("invalid");
+      if (response.status === 429) return setStatus("limited");
+      if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      form.reset();
+      setStatus("sent");
+    } catch { setStatus("failed"); }
+    finally { clearTimeout(timeout); }
+  }
   const links = [
     { key: "mail", label: "Email me", href: SITE.email && `mailto:${SITE.email}`, primary: true },
     { key: "whatsapp", label: "WhatsApp", href: SITE.whatsapp && `https://wa.me/${SITE.whatsapp}` },
@@ -223,14 +245,20 @@ export function Contact({ kicker = "Let’s work together", title = <>Got a stor
       <p className="kicker">{kicker}</p>
       <SplitHeading>{title}</SplitHeading>
       <p className="sub">{sub}</p>
-      <form className="project-enquiry" method="POST" action={`https://formsubmit.co/${SITE.email}`}>
-        <input type="hidden" name="_subject" value="New project enquiry from kaenofficial.com" />
+      <form className="project-enquiry" method="POST" action="/api/contact" onSubmit={submit}
+        onChange={() => { if (!busy && status !== "idle") setStatus("idle"); }}>
         <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
-        <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>
-        <label>Your email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-        <label>Tell me about your project<textarea name="message" rows={4} maxLength={5000} required /></label>
-        <small>FormSubmit forwards your details to Kaen by email.</small>
-        <button className="social primary" type="submit">Send message <Icon name="mail" /></button>
+        <label>Your name<input readOnly={busy} name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>Your email<input readOnly={busy} name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+        <label>Tell me about your project<textarea readOnly={busy} name="message" rows={4} maxLength={5000} required /></label>
+        <button className="social primary" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"} <Icon name="mail" /></button>
+        <small role="status">
+          {status === "sent" && "Thanks! Your message was sent. I’ll reply by email."}
+          {status === "invalid" && "Please check your name, email and message."}
+          {status === "limited" && "Please wait a minute before trying again."}
+          {status === "failed" && "I couldn’t confirm your message was sent. Your text is still here. "}
+          {(status === "failed" || status === "limited") && <> Email me directly at <a style={{textDecoration:"underline"}} href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>}
+        </small>
       </form>
       <div className="socials">
         {links.filter(s => s.key !== "upwork" || s.href).map(s => s.href ? (
