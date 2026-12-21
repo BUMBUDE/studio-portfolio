@@ -17,10 +17,10 @@ export default defineConfig({
   build: {
     outDir: "dist",
     assetsDir: "build",
-    chunkSizeWarningLimit: 700,   // three.js alone is ~600 kB (≈150 kB gzipped)
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: { three: ["three"], gsap: ["gsap", "@gsap/react"], react: ["react", "react-dom", "react-router-dom"] },
+        manualChunks: { gsap: ["gsap", "@gsap/react"], react: ["react", "react-dom", "react-router-dom"] },
       },
     },
   },
