@@ -46,8 +46,12 @@ export const WORKS = [
      Order here = order on the site. AI videos first, London Kaen M leading. */
   { title: "London Kaen M", cat: "ai-video", client: "AI film", ratio: "4:3", src: "assets/work/london-kaen-m.mp4", poster: "assets/work/london-kaen-m.webp" },
   { title: "Raycast SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/raycast-saas.mp4", poster: "assets/work/raycast-saas.webp" },
+  { title: "Rhode Pocket Blush", cat: "ai-ugc", client: "Car makeup vlog · 25s · Spec ad", ratio: "9:16", src: "assets/work/rhode-pocket-blush.mp4", poster: "assets/work/rhode-pocket-blush.jpg", posterRatio: "4:3" },
+  { title: "Rosemary Mint Hair Oil", cat: "ai-ugc", client: "Unboxing & scalp routine · 20s · Spec ad", ratio: "9:16", src: "assets/work/rosemary-mint-oil.mp4", poster: "assets/work/rosemary-mint-oil.jpg", posterRatio: "4:3" },
   { title: "Figma SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/figma-saas.mp4", poster: "assets/work/figma-saas.webp" },
   { title: "Discord SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/discord-saas.mp4", poster: "assets/work/discord-saas.webp" },
+  { title: "Shearbutter UGC", cat: "ai-ugc", client: "Short-form skincare ad", ratio: "9:16", src: "assets/work/shearbutter-ugc.mp4", poster: "assets/work/shearbutter-cover.jpg", posterRatio: "4:3" },
+  { title: "Strawberry PB&J", cat: "ai-ugc", client: "Snack taste test · 20s · Spec ad", ratio: "9:16", src: "assets/work/strawberry-pbj.mp4", poster: "assets/work/strawberry-pbj.jpg", posterRatio: "4:3" },
   { title: "Duemo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/duemo.mp4", poster: "assets/work/duemo.webp" },
   { title: "Shazam SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/shazam-saas.mp4", poster: "assets/work/shazam-saas.webp" },
   { title: "Ripplo SaaS Video", cat: "saas", client: "SaaS product film · motion graphics", ratio: "16:9", src: "assets/work/ripllo-saas.mp4", poster: "assets/work/ripllo-saas.webp" },
@@ -73,11 +77,7 @@ export const WORKS = [
   { title: "JO 12–13", cat: "ugc", client: "UGC · narration", ratio: "9:16", src: "assets/work/jo-12-13.mp4", poster: "assets/work/jo-12-13.webp" },
 
   /* ---- placeholders for categories with no real work yet (delete as you add real ones) ---- */
-  { title: "Rhode Pocket Blush", cat: "ai-ugc", client: "Car makeup vlog · 25s · Spec ad", ratio: "9:16", src: "assets/work/rhode-pocket-blush.mp4", poster: "assets/work/rhode-pocket-blush.jpg", posterRatio: "4:3" },
   { title: "Whipped Body Butter", cat: "ai-ugc", client: "Texture demo · 18s · Spec ad", ratio: "9:16", src: "assets/work/whipped-body-butter.mp4", poster: "assets/work/whipped-body-butter.jpg", posterRatio: "4:3" },
-  { title: "Strawberry PB&J", cat: "ai-ugc", client: "Snack taste test · 20s · Spec ad", ratio: "9:16", src: "assets/work/strawberry-pbj.mp4", poster: "assets/work/strawberry-pbj.jpg", posterRatio: "4:3" },
-  { title: "Rosemary Mint Hair Oil", cat: "ai-ugc", client: "Unboxing & scalp routine · 20s · Spec ad", ratio: "9:16", src: "assets/work/rosemary-mint-oil.mp4", poster: "assets/work/rosemary-mint-oil.jpg", posterRatio: "4:3" },
-  { title: "Shearbutter UGC", cat: "ai-ugc", client: "Short-form skincare ad", ratio: "9:16", src: "assets/work/shearbutter-ugc.mp4", poster: "assets/work/shearbutter-cover.jpg", posterRatio: "4:3" },
   { title: "YouTube Edit (sample)", cat: "youtube", client: "Add your long-form edit", ratio: "16:9", h: 16, sample: true },
 ];
 
