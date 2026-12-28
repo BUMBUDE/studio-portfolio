@@ -25,7 +25,7 @@ export function usePageMotion(scope, deps = []) {
     if (!FINE) return;
     const off = [];
     const on = (el, ev, fn) => { el.addEventListener(ev, fn); off.push(() => el.removeEventListener(ev, fn)); };
-    gsap.utils.toArray(".service, .scard, .review, .score, .feat, .duo .card, .cat-row button").forEach(el => {
+    gsap.utils.toArray(".service, .scard, .review, .score, .feat, .duo .card, .cat-row a").forEach(el => {
       el.setAttribute("data-tilt3d", "");
       on(el, "pointermove", e => {
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;

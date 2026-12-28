@@ -7,14 +7,14 @@ import { ls } from "../lib/util";
 const Ctx = createContext(null);
 
 export function PaletteProvider({ children }) {
-  const pinned = new URLSearchParams(location.search).get("palette");
+  const pinned = !import.meta.env.SSR && new URLSearchParams(location.search).get("palette");
   /* the colours menu is gone, so the site always auto-cycles (only ?palette=… pins one) */
   const [mode, setModeState] = useState(() => (pinned ? "fixed" : "auto"));
   const [current, setCurrent] = useState(() => {
-    const p = pinned || document.documentElement.dataset.palette || "zodiac";
+    const p = pinned || (!import.meta.env.SSR && document.documentElement.dataset.palette) || "zodiac";
     return PALETTES.some(x => x.id === p) ? p : "zodiac";
   });
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
+  const [theme, setTheme] = useState(() => (!import.meta.env.SSR && document.documentElement.dataset.theme) || "light");
   const active = useRef(null);
   // Change all inherited colours once, then fade between the two rendered views.
   useEffect(() => {

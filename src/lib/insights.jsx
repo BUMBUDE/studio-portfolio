@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const key = "kaen-analytics";
-const disabled = navigator.globalPrivacyControl || navigator.doNotTrack === "1";
+const disabled = import.meta.env.SSR || navigator.globalPrivacyControl || navigator.doNotTrack === "1";
 const pages = { "/": "Home", "/work": "Work", "/about": "About" };
 let choice = null, previous;
 try {
@@ -10,7 +10,7 @@ try {
   if (saved?.expires > Date.now()) choice = saved;
   else if (saved) localStorage.removeItem(key);
 } catch {}
-const page = () => pages[location.pathname] || "Home";
+const page = () => pages[location.pathname] || (location.pathname.startsWith("/work/") ? "Work" : "Home");
 
 function record(kind, label = page()) {
   if (disabled || !choice?.id || choice.expires <= Date.now()) return;

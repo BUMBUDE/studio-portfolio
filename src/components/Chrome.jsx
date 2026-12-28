@@ -39,7 +39,7 @@ export function Splash() {
     </div>
   );
 }
-export const splashShowing = () => !!document.querySelector(".splash:not(.done)");
+export const splashShowing = () => !import.meta.env.SSR && !!document.querySelector(".splash:not(.done)");
 
 /* Thin progress bar along the top */
 export function ScrollProgress() {
@@ -58,7 +58,7 @@ export function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }), 120);
+      const t = setTimeout(() => (document.getElementById(hash.slice(1)) || (pathname === "/work" && document.getElementById("projects")))?.scrollIntoView?.({ behavior: "smooth" }), 120);
       return () => clearTimeout(t);
     }
     window.scrollTo(0, 0);

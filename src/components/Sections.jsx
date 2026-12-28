@@ -37,7 +37,7 @@ export function Services() {
       </SectionHead>
       <div className="services">
         {SERVICES.map(s => (
-          <Link key={s.n} className="service" to={`/work${keep}#${s.cat}`}>
+            <Link key={s.n} className="service" to={`/work/${s.cat}${keep}`}>
             <span className="num">{s.n}</span><span className="go"><Icon name="arrowUR" /></span>
             <span className="s-ico"><Icon name={s.icon} /></span>
             <h3>{s.title}</h3><p>{s.text}</p><Glare />
@@ -93,7 +93,7 @@ export function VideoCard({ w, index = 0, style }) {
       <div className="poster" />
       {w.youtube ? <img src={ytThumb(w.youtube)} alt="" loading="lazy" />
         : w.src ? <>
-            {w.poster && <img src={asset(w.poster)} alt="" loading="lazy" decoding="async" />}
+            {w.poster && <img src={asset(w.poster)} alt={w.title + " video cover"} loading="lazy" decoding="async" />}
             {/* Silent preview, created only while a mouse is over the card. Don't give it a
                 poster: video posters ignore lazy loading and would all download at once. */}
             {preview && <video src={media(w.src)} autoPlay muted loop playsInline />}
