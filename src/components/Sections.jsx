@@ -248,6 +248,7 @@ export function Footer() {
     <footer className="site-foot">
       <span>© {new Date().getFullYear()} {SITE.studio} {SITE.studioSuffix}</span>
       <span>Created &amp; written by <b>{SITE.director}</b></span>
+      <button type="button" onClick={() => window.dispatchEvent(new Event("analytics-options"))}>Analytics preferences</button>
     </footer>
   );
 }

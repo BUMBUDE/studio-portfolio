@@ -479,6 +479,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .project-enquiry textarea { resize: vertical; }
 .project-enquiry :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .project-enquiry button { justify-content: center; cursor: pointer; }
+.analytics-choice { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); right: 16px; width: min(360px, calc(100vw - 32px)); z-index: 80; background: #19181e; color: white; border: 1px solid #ffffff42; border-radius: 18px; padding: 18px; font: 14px/1.45 Manrope, sans-serif; box-shadow: 0 8px 32px #0003; }
+.analytics-choice p { margin: 6px 0 12px; font-size: 13px; }
+.analytics-choice button { border: 1px solid #ffffff88; padding: 9px 18px; margin-right: 8px; border-radius: 24px; color: white; }
+.analytics-choice button:hover { background: #ffffff24; }
 
 /* Only the old snapshot fades. The new page stays live underneath. */
 :root.palette-fade { transition: none; }

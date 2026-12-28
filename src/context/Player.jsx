@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { CATEGORIES, SITE } from "../data/site";
 import { asset, media, ratio } from "../lib/util";
 import Icon from "../components/Icons";
+import { engagement } from "../lib/insights";
 
 /* Full-screen video player. Shows each piece at its real aspect ratio. */
 const Ctx = createContext({ open() {}, openWork() {}, openIntro() {} });
@@ -40,7 +41,10 @@ export function PlayerProvider({ children }) {
             {item.youtube ? (
               <iframe src={`https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0`} title={item.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             ) : item.src && !failed ? (
-              <video src={media(item.src)} poster={item.poster ? asset(item.poster) : undefined} controls controlsList="nodownload" autoPlay playsInline onError={() => setFailed(true)} />
+              <video key={item.src} src={media(item.src)} poster={item.poster ? asset(item.poster) : undefined}
+                onPlaying={e => engagement(e, item.title)} onTimeUpdate={e => engagement(e, item.title)}
+                onEnded={e => engagement(e, item.title)}
+                controls controlsList="nodownload" autoPlay playsInline onError={() => setFailed(true)} />
             ) : msg(failed ? `Couldn’t load ${item.src}. Check the file is in public/.` : "Video not added yet. Set its src or youtube in src/data/site.js.")}
           </div>
         )}

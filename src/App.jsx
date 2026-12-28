@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { SITE } from "./data/site";
 import { PaletteProvider } from "./context/Palette";
+import { Insights } from "./lib/insights";
 import { PlayerProvider } from "./context/Player";
 import Rail from "./components/Rail";
 import { MediaGuard, ScrollManager, ScrollProgress, Splash } from "./components/Chrome";
@@ -25,6 +26,7 @@ export default function App() {
         <PlayerProvider>
           {pathname === "/" && <Splash />}
           <MediaGuard />
+          <Insights />
           <ScrollManager />
           <ScrollProgress />
           <TopBar />
